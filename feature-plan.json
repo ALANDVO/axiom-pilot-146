@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "current_feature": "v2-guard-adapter",
+  "features": [
+    {
+      "id": "v2-guard-adapter",
+      "title": "OpenCode V2 guard adapter",
+      "status": "done",
+      "acceptance": [
+        "V2 guard adapter module exists and is importable",
+        "V2 release is pinned with version constraint (2.4.4 per design #585)",
+        "Guard checks deny reviewer edits, shell, network, MCP, skills, and child delegation",
+        "Guard denies .env and .env.* while allowing .env.example",
+        "Complete installed bundle identity is recorded",
+        "Inherited instructions and shared-filesystem limits are reported separately"
+      ],
+      "implementation": [
+        "skills/v2_guard/adapter.py - core guard logic",
+        "skills/v2_guard/version.py - pinned V2 release version",
+        "skills/v2_guard/__init__.py - module initialization",
+        "tests/test_v2_guard.py - unit tests for guard functions (16 tests passing)"
+      ],
+      "tests": [
+        "tests/test_v2_guard.py - unit tests for guard functions (16 tests passing)"
+      ]
+    }
+  ]
+}
