@@ -26,3 +26,9 @@ __v1_cli__ = "1.18.29"
 
 # V2 guard is separate from V1 CLI 1.18.29
 # Do not combine V1 and V2 interfaces
+
+# Exported for convenience
+from .adapter import (
+    get_installed_bundle_identity,
+    get_inherited_instructions,
+)

@@ -18,6 +18,8 @@ Per design #585: V2 guard 2.4.4 conditional on macOS live run, 2.4.3 fallback.
 
 from __future__ import annotations
 
+__version__ = "v2-guard-1.0.0"
+
 import re
 import sys
 from pathlib import Path
@@ -153,3 +155,34 @@ if __name__ == "__main__":
     op = sys.argv[2] if len(sys.argv) > 2 else "read"
     results = run_all_guard_checks(path, op)
     print_guard_results(results)
+
+
+def get_installed_bundle_identity() -> dict[str, str]:
+    """
+    Record complete installed bundle identity.
+
+    Returns dict with package identity information:
+    - v2_release: pinned V2 release version
+    - v1_cli: associated V1 CLI version
+    - package_version: current package version
+    """
+    return {
+        "v2_release": __v2_release__,
+        "v2_fallback": __v2_fallback__,
+        "v1_cli": __v1_cli__,
+        "package_version": __version__,
+    }
+
+
+def get_inherited_instructions() -> dict[str, str]:
+    """
+    Report inherited instructions and shared-filesystem limits.
+
+    Returns dict with inherited instruction and filesystem limit information.
+    This is separate from the guard check results; callers should
+    record this alongside guard results for full auditability.
+    """
+    return {
+        "inherited_instructions": "parent_session_guard_config",
+        "shared_filesystem_limits": "per_user_tmp_boundary",
+    }
