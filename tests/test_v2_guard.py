@@ -13,6 +13,8 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'skills'))
 
 from v2_guard.adapter import (
+    get_installed_bundle_identity,
+    get_inherited_instructions,
     check_deny_env_files,
     check_deny_reviewer_edits,
     check_deny_shell_access,
@@ -114,3 +116,20 @@ def test_run_all_contains_denied_checks():
         "deny_child_delegation",
     }
     assert set(results.keys()) == expected_keys
+
+
+def test_get_installed_bundle_identity():
+    """ get_installed_bundle_identity returns correct identity dict. """
+    identity = get_installed_bundle_identity()
+    assert isinstance(identity, dict)
+    assert identity["v2_release"] == "2.4.4"
+    assert identity["v1_cli"] == "1.18.29"
+    assert identity["package_version"] == "v2-guard-1.0.0"
+
+
+def test_get_inherited_instructions():
+    """ get_inherited_instructions returns inherited info dict. """
+    instructions = get_inherited_instructions()
+    assert isinstance(instructions, dict)
+    assert "inherited_instructions" in instructions
+    assert "shared_filesystem_limits" in instructions
